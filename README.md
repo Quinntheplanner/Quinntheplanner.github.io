@@ -17,6 +17,7 @@
 
 ### Wedding Coordinator - Freelancing 
 #### 06/2021-Present
+* Business owner of Quinn of Events
 * Planned and executed weddings from start to finish, meeting client's vision and budget.
 * Coordinated with vendors for seamless event execution.
 * Managed logistics, contracts, and timelines.
