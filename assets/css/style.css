@@ -209,6 +209,8 @@ a:hover { color: var(--ink); }
 .contact h2 { font-size: clamp(38px, 4.4vw, 62px); line-height: 1.1; margin-bottom: 20px; }
 .contact p { font-size: 19px; max-width: 420px; }
 .contact-direct { margin-top: 20px; line-height: 2; }
+.contact .contact-quote { margin-top: 24px; font-size: 17px; }
+.contact-quote a { color: var(--ink); font-weight: 600; }
 .contact-direct a { color: var(--ink); font-weight: 600; }
 .form { background: #fff; border-radius: 4px; padding: clamp(24px, 3vw, 40px); display: grid; gap: 20px; }
 .form label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }

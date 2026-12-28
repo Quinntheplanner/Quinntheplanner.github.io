@@ -29,6 +29,8 @@
     petals(box.left + box.width / 2, box.top + box.height / 2);
   }
 
+  window.quinnPetals = petalsFrom; // the questionnaire page uses it too
+
   /* "I'm a dreamer..." To change the words, edit this list */
   var typed = $('#typed');
   if (typed && !calm) {
