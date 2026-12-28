@@ -5,7 +5,7 @@
   /* A burst of pink petals: when you tap the crown, and when a message is sent */
   function petals(x, y) {
     if (calm || !document.body.animate) return;
-    var colors = ['#d68dca', '#deaae3', '#b9609f', '#f6dff1'];
+    var colors = ['#eda3ca', '#f7cbe1', '#cf6a9f', '#fbe3ef'];
     for (var i = 0; i < 36; i++) {
       var petal = document.createElement('i');
       petal.className = 'petal';

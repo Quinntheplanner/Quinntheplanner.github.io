@@ -10,10 +10,11 @@
 @font-face { font-family: Caveat; font-weight: 600; src: url("../fonts/caveat-latin-600-normal.woff2") format("woff2"); font-display: swap; }
 
 :root {
-  --pink: #d68dca;
-  --pink-dark: #8f3f82;   /* pink that is readable as text on white */
-  --pink-line: #deaae3;
-  --pink-pale: #fbf3fa;
+  --pink: #f6c9df;        /* pastel pink: backgrounds and buttons */
+  --pink-mid: #eda3ca;    /* a little stronger, for lines, rings and the crown */
+  --pink-dark: #9c3f78;   /* pink that is readable as text on white */
+  --pink-line: #f3d3e4;
+  --pink-pale: #fdf4f9;
   --ink: #2e3740;
   --slate: #45505b;
   --grey: #f2f3f5;
@@ -48,7 +49,7 @@ a:hover { color: var(--ink); }
 .button:hover { background: var(--slate); color: #fff; }
 .button:disabled { opacity: .6; cursor: default; }
 .button-pink { background: var(--pink); color: var(--ink); font-size: 16px; padding: 12px 22px; }
-.button-pink:hover { background: var(--pink-line); color: var(--ink); }
+.button-pink:hover { background: var(--pink-mid); color: var(--ink); }
 
 /* Header */
 .header { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 18px; }
@@ -74,9 +75,10 @@ a:hover { color: var(--ink); }
 
 .hand { font-family: var(--hand); font-weight: 600; }
 .hello { font-size: 40px; line-height: 1; }
+.page-head .hello { margin: 0 0 8px; font-size: 42px; line-height: 1; }
 .hero .hello { font-size: clamp(38px, 3.6vw, 50px); line-height: 1; margin-bottom: -14px; }
 .hero .typed-line { font-size: clamp(22px, 2vw, 27px); min-height: 1.6em; }
-#typed { font-weight: 600; border-bottom: 3px solid #fff; }
+#typed { font-weight: 600; border-bottom: 3px solid var(--pink-dark); }
 #typed.typing::after { content: ""; display: inline-block; width: 2px; height: 1em; margin-left: 3px; vertical-align: -.12em; background: currentColor; animation: blink 1s steps(2) infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -107,7 +109,7 @@ a:hover { color: var(--ink); }
 .services { padding-bottom: var(--section); }
 .services h2 { margin-bottom: 32px; }
 .service { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 48px; padding-block: 32px; border-top: 1px solid var(--line); }
-.service:first-of-type { border-top: 2px solid var(--pink); }
+.service:first-of-type { border-top: 2px solid var(--pink-mid); }
 .service:last-of-type { border-bottom: 1px solid var(--line); }
 
 /* Step by step */
@@ -118,7 +120,7 @@ a:hover { color: var(--ink); }
 .steps h3 { margin: 28px 0 8px; }
 .steps ol { color: var(--ink); }
 .steps li { display: flex; align-items: flex-start; gap: 16px; padding-block: 14px; border-bottom: 1px solid var(--pink-line); }
-.steps li::before { content: ""; flex: none; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%; border: 2px solid var(--pink); background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e3740' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 20px no-repeat; }
+.steps li::before { content: ""; flex: none; width: 26px; height: 26px; margin-top: 1px; border-radius: 50%; border: 2px solid var(--pink-mid); background: var(--pink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232e3740' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 20px no-repeat; }
 /* With JavaScript, each job starts empty and is ticked as it scrolls into view */
 .steps li.todo::before { background-color: transparent; background-size: 0; }
 .steps li.ticked::before { animation: tick .45s ease-out; }
@@ -154,10 +156,10 @@ a:hover { color: var(--ink); }
 .more a { display: inline-block; padding-block: 10px; }
 
 /* Testimonials page */
-.nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
+.nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--pink-mid); text-decoration-thickness: 3px; }
 .page-head { background: var(--pink); color: var(--ink); padding-block: clamp(48px, 6vw, 88px); }
 .page-head h1 { font-size: clamp(40px, 5vw, 70px); line-height: 1.08; text-wrap: balance; }
-.page-head p { margin-top: 16px; font-size: 20px; }
+.page-head p:not(.hello) { margin-top: 16px; font-size: 20px; }
 .all-reviews { padding-block: clamp(24px, 4vw, 48px); }
 .review { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px 64px; padding-block: 48px; border-top: 1px solid var(--line); }
 .review:first-child, .reference-title + .review { border-top: 0; }
