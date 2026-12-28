@@ -109,6 +109,31 @@ a:hover { color: var(--ink); }
 .review-list img { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
 .review-list figcaption { font-weight: 600; }
 
+.more { margin-top: 40px; font-weight: 600; }
+.more a { display: inline-block; padding-block: 10px; }
+
+/* Testimonials page */
+.nav a[aria-current] { text-decoration: underline; text-decoration-color: var(--pink); text-decoration-thickness: 3px; }
+.page-head { background: var(--pink); color: var(--ink); padding-block: clamp(48px, 6vw, 88px); }
+.page-head h1 { font-size: clamp(40px, 5vw, 70px); line-height: 1.08; text-wrap: balance; }
+.page-head p { margin-top: 16px; font-size: 20px; }
+.all-reviews { padding-block: clamp(24px, 4vw, 48px); }
+.review { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 24px 64px; padding-block: 48px; border-top: 1px solid var(--line); }
+.review:first-child, .reference-title + .review { border-top: 0; }
+.review h2, .review h3 { font-size: 26px; line-height: 1.25; margin-top: 16px; }
+.review header img, .review-initials { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; }
+.review-initials { display: flex; align-items: center; justify-content: center; background: var(--pink-pale); border: 1px solid var(--pink-line); color: var(--pink-dark); font: 26px var(--display); }
+.review header p { font-size: 15px; margin-top: 4px; }
+.review blockquote { max-width: 68ch; color: var(--ink); }
+.review blockquote p + p, .review details p { margin-top: 16px; }
+.review summary { display: inline-block; margin-top: 8px; padding-block: 10px; cursor: pointer; font-weight: 600; color: var(--pink-dark); text-decoration: underline; text-underline-offset: 5px; }
+.review summary::-webkit-details-marker { display: none; }
+.review details[open] summary { display: none; }
+.all-reviews.is-reference { padding-block: 0; }
+.is-reference .review { padding-bottom: 0; }
+.contact .wrap.closing { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 28px; }
+.contact .closing h2 { margin: 0; }
+
 /* About */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: 48px 72px; align-items: center; }
 .about > img { width: 100%; max-width: 500px; height: auto; }
@@ -146,7 +171,7 @@ a:hover { color: var(--ink); }
 }
 @media (max-width: 860px) {
   .brand img { height: 38px; }
-  .hero, .service, .steps, .about, .contact .wrap { grid-template-columns: minmax(0, 1fr); }
+  .hero, .service, .steps, .about, .contact .wrap, .review { grid-template-columns: minmax(0, 1fr); }
   .hero-text { padding-inline: var(--gutter); }
   .hero-photo { min-height: 0; aspect-ratio: 5 / 6; }
 }

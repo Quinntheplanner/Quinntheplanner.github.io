@@ -3,9 +3,9 @@
 set -euo pipefail
 out="$1"
 mkdir -p "$out"
-cp -R index.html assets ./*.pdf "$out/"
+cp -R ./*.html assets ./*.pdf "$out/"
 # CNAME is left out on purpose: it would claim quinnofevents.com, which belongs to the live site.
 touch "$out/.nojekyll"
 # Keep the preview out of search results
-sed -i 's#<head>#<head>\n  <meta name="robots" content="noindex">#' "$out/index.html"
-grep -q 'content="noindex"' "$out/index.html"
+sed -i 's#<head>#<head>\n  <meta name="robots" content="noindex">#' "$out"/*.html
+[ "$(grep -l 'content="noindex"' "$out"/*.html | wc -l)" = "$(ls "$out"/*.html | wc -l)" ]
