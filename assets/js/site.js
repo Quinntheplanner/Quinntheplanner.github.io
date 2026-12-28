@@ -123,6 +123,46 @@
     }).observe(contact);
   }
 
+  /* Forms go to the Google script in Quinn's account, which saves the lead, emails Quinn and thanks
+     the couple. If it's not set up, slow or down, the form goes to Formspree, so nothing gets lost.
+     Paste the web app address (it ends in /exec) here to turn it on. */
+  var GOOGLE_SCRIPT = '';
+  var sendId;
+  window.quinnSend = function (kind, data, formspree) {
+    function backup() {
+      return fetch(formspree, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+        .then(function (response) {
+          if (!response.ok) throw new Error('Formspree returned ' + response.status);
+          return { replied: false };
+        });
+    }
+    function finish(result) { sendId = null; return result; }
+    if (!GOOGLE_SCRIPT) return backup().then(finish);
+    /* The same id on a second try stops Quinn's list getting the couple twice */
+    sendId = sendId || Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 12);
+    var fields = [], trap = '';
+    data.forEach(function (value, name) {
+      if (name === '_gotcha') trap = value;
+      else if (name[0] !== '_') fields.push([name, value]);
+    });
+    var stop = new AbortController();
+    var timer = setTimeout(function () { stop.abort(); }, 25000);
+    /* Sent as plain text because Google's script can't answer the browser's check for JSON */
+    return fetch(GOOGLE_SCRIPT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ id: sendId, form: kind, trap: trap, fields: fields }),
+      signal: stop.signal
+    }).then(function (response) { return response.json(); })
+      .then(function (result) {
+        if (!result.ok) throw new Error('The Google script did not accept the form');
+        return result;
+      })
+      .catch(backup)
+      .then(finish)
+      .finally(function () { clearTimeout(timer); });
+  };
+
   /* Send the contact form without leaving the page.
      If this script doesn't load, the form still posts to Formspree normally. */
   var form = $('#contact-form');
@@ -134,14 +174,9 @@
     button.disabled = true;
     status.className = 'form-status';
     status.textContent = 'Sending…';
-    fetch(form.action, {
-      method: 'POST',
-      body: new FormData(form),
-      headers: { Accept: 'application/json' }
-    }).then(function (response) {
-      if (!response.ok) throw new Error('Formspree returned ' + response.status);
+    window.quinnSend('contact', new FormData(form), form.action).then(function (result) {
       form.reset();
-      status.textContent = 'Yay, I got it! I’ll reply by email.';
+      status.textContent = result.replied ? 'Yay, I got it! Check your email for a note from me.' : 'Yay, I got it! I’ll reply by email.';
       petalsFrom(button);
     }).catch(function () {
       status.className = 'form-status is-error';

@@ -1,4 +1,4 @@
-/* Wedding questionnaire: one step at a time, saved on this device, sent to Formspree.
+/* Wedding questionnaire: one step at a time, saved on this device until sent.
    Without JavaScript the page shows every question at once and still sends. */
 (function () {
   var KEY = 'quinn-wedding-questionnaire';
@@ -142,9 +142,9 @@
     send.disabled = true;
     status.className = 'form-status';
     status.textContent = 'Sending…';
-    fetch(form.action, { method: 'POST', body: answers(), headers: { Accept: 'application/json' } })
-      .then(function (response) {
-        if (!response.ok) throw new Error('Formspree returned ' + response.status);
+    window.quinnSend('questionnaire', answers(), form.action)
+      .then(function (result) {
+        $('copy-sent').hidden = !result.replied;
         forget();
         form.hidden = true;
         $('welcome').hidden = true;
