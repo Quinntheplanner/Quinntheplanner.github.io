@@ -90,6 +90,27 @@
     });
   });
 
+  /* On desktop, show the floating burger once the header has scrolled away */
+  var menu = $('.menu'), header = $('.header');
+  if (menu && header && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (entries) {
+      var gone = !entries[entries.length - 1].isIntersecting;
+      menu.classList.toggle('show', gone);
+      if (!gone) menu.open = false;
+    }).observe(header);
+  }
+
+  /* Menu and chat bubble also close with Escape or a tap anywhere else */
+  document.addEventListener('click', function (event) {
+    document.querySelectorAll('.menu[open], .chat[open]').forEach(function (box) {
+      if (!box.contains(event.target)) box.open = false;
+    });
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    document.querySelectorAll('.menu[open], .chat[open]').forEach(function (box) { box.open = false; });
+  });
+
   /* Hide the chat bubble next to the contact form, so it never covers a field */
   var chat = $('.chat'), contact = $('.contact');
   if (chat && contact && 'IntersectionObserver' in window) {
