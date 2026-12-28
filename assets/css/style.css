@@ -236,9 +236,15 @@ h1, h2, h3, h4, h5, h6 {
 #hero {
   width: 100%;
   height: 100vh;
-  background: url("../img/hero-bg.jpg") top right no-repeat;
+  background: url("../img/hero-bg.webp") top right no-repeat;
   background-size: cover;
   position: relative;
+}
+/* Portrait screens get a smaller file cropped to the part they can see */
+@media (max-aspect-ratio: 3/4) {
+  #hero {
+    background-image: url("../img/hero-bg-mobile.webp");
+  }
 }
 @media (min-width: 992px) {
   #hero {
@@ -817,6 +823,7 @@ section {
 }
 .testimonials .testimonial-item .testimonial-img {
   width: 120px;
+  height: auto;
   border-radius: 50%;
   border: 4px solid #fff;
   margin: 0 auto;
