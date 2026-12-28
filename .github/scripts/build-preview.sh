@@ -9,3 +9,5 @@ touch "$out/.nojekyll"
 # Keep the preview out of search results
 sed -i 's#<head>#<head>\n  <meta name="robots" content="noindex">#' "$out"/*.html
 [ "$(grep -l 'content="noindex"' "$out"/*.html | wc -l)" = "$(ls "$out"/*.html | wc -l)" ]
+# Make sure browsers fetch the matching CSS and JS
+"$(dirname "$0")/stamp-assets.sh" "$out"
