@@ -4,8 +4,14 @@
 # show a new page with an old saved stylesheet.
 set -euo pipefail
 cd "$1"
+stamp() { # stamp <file on disk> <link as written in the page> <pages...>
+  local hash; hash=$(sha256sum "$1" | cut -c1-8); local link="$2"; shift 2
+  sed -i -E "s#\"${link//./\\.}(\?v=[0-9a-f]+)?\"#\"${link}?v=${hash}\"#g" "$@"
+  for page in "$@"; do grep -qF "\"${link}?v=${hash}\"" "$page"; done
+}
 for file in assets/css/style.css assets/js/site.js; do
-  hash=$(sha256sum "$file" | cut -c1-8)
-  sed -i -E "s#(\"${file//./\\.})(\?v=[0-9a-f]+)?\"#\1?v=${hash}\"#g" ./*.html
-  for page in ./*.html; do grep -q "\"${file}?v=${hash}\"" "$page"; done
+  stamp "$file" "$file" ./*.html
+  stamp "$file" "../$file" card/index.html
 done
+stamp card/card.css card.css card/index.html
+stamp card/card.js card.js card/index.html

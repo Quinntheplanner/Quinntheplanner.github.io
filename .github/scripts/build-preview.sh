@@ -3,11 +3,11 @@
 set -euo pipefail
 out="$1"
 mkdir -p "$out"
-cp -R ./*.html assets ./*.pdf "$out/"
+cp -R ./*.html assets card ./*.pdf "$out/"
 # CNAME is left out on purpose: it would claim quinnofevents.com, which belongs to the live site.
 touch "$out/.nojekyll"
 # Keep the preview out of search results
-sed -i 's#<head>#<head>\n  <meta name="robots" content="noindex">#' "$out"/*.html
-[ "$(grep -l 'content="noindex"' "$out"/*.html | wc -l)" = "$(ls "$out"/*.html | wc -l)" ]
+sed -i 's#<head>#<head>\n  <meta name="robots" content="noindex">#' "$out"/*.html "$out"/card/index.html
+for page in "$out"/*.html "$out"/card/index.html; do grep -q 'content="noindex"' "$page"; done
 # Make sure browsers fetch the matching CSS and JS
 "$(dirname "$0")/stamp-assets.sh" "$out"
